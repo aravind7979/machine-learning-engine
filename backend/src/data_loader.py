@@ -1,0 +1,7 @@
+import json
+from pathlib import Path
+
+def load_documents(file_path: Path) -> list[dict]:
+    with open(file_path, "r", encoding="utf-8") as file:
+        data = json.load(file)
+    return data

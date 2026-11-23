@@ -1,0 +1,27 @@
+[
+    {
+        "id": 1,
+        "title": "Machine Learning Foundations",
+        "text": "Supervised and unsupervised learning form the core of machine learning algorithms. Gradient descent optimizes loss functions."
+    },
+    {
+        "id": 2,
+        "title": "FastAPI Web Framework",
+        "text": "FastAPI is a modern high performance web framework for building APIs with Python based on standard type hints."
+    },
+    {
+        "id": 3,
+        "title": "Neural Networks and Deep Learning",
+        "text": "Deep learning models use layers of artificial neural networks to learn representations from unstructured data."
+    },
+    {
+        "id": 4,
+        "title": "Building REST APIs",
+        "text": "RESTful web services use HTTP methods like GET and POST to transfer data between client applications and servers."
+    },
+    {
+        "id": 5,
+        "title": "Docker and Containers",
+        "text": "Containers package software and dependencies together into standardized units for cloud deployment and DevOps pipelines."
+    }
+]

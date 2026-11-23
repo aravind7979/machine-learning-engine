@@ -1,0 +1,16 @@
+backend/venv/
+venv/
+ENV/
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+backend/models/*.joblib
+
+node_modules/
+dist/
+
+.vscode/
+.DS_Store
+*.log

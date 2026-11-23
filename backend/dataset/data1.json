@@ -1,0 +1,24 @@
+{
+    "Personal_Information": {
+        "name": "Aravind",
+        "age": 20,
+        "role": "Developer",
+        "is_student": true
+    },
+    "skills": [
+        "C++",
+        "Python",
+        "FastAPI",
+        "RESTful API"
+    ],
+    "Vaivi_technologies_founders": [
+        {
+            "name": "Aravind Babu Indrapally",
+            "role": "Founder cum Developer"
+        },
+        {
+            "name": "Vaishnavi",
+            "role": "CEO"
+        }
+    ]
+}
