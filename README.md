@@ -6,17 +6,22 @@ This repository documents my progressive journey in building learning systems fr
 
 ---
 
-## 🚀 Current Implementation: Phase 1 — Unsupervised Document Clustering
+## 🚀 Implemented Phases
 
-Phase 1 implements an end-to-end, unsupervised document clustering and inference pipeline without external AI APIs or pretrained language models.
-
-### Key Features Implemented:
+### Phase 1: Unsupervised Document Clustering
+An end-to-end unsupervised document clustering and inference pipeline without external AI APIs or pretrained models.
 - **Recursive JSON Parsing**: Custom document parser in `data_loader.py` and `preprocessor.py` that recursively traverses arbitrary nested JSON objects and arrays to extract clean text.
 - **Text Preprocessing**: Lowercasing, punctuation removal via regex, stop-word filtering, and whitespace normalization.
 - **TF-IDF Vector Space**: Converts raw text documents into high-dimensional numerical vectors using Term Frequency–Inverse Document Frequency with $L_2$ normalization.
 - **K-Means Clustering**: Automatically groups documents into semantic clusters based on vector distance using K-Means++ initialization.
 - **Centroid Keyword Extraction**: Analyzes cluster centroid weights to extract the top-N defining keywords for each cluster, revealing discovered topics.
 - **Model Persistence & Inference**: Saves both the fitted vectorizer and trained K-Means model to disk via `joblib`, enabling instant cluster prediction for brand-new, unseen text inputs.
+
+### Phase 2: Biological & Mathematical Neuron from Scratch
+A pure Python implementation of an artificial neuron (Perceptron) built without external machine learning libraries.
+- **Mathematical Linear Combination**: Implements the scalar weighted sum $z = \sum (w_i \cdot x_i) + b$ using pure Python data structures.
+- **Activation Function (Sigmoid)**: Implements $\sigma(z) = \frac{1}{1 + e^{-z}}$ from mathematical first principles using Python's `math` module, mapping linear outputs into smooth probabilities $[0, 1]$.
+- **Logic Gate Modeling**: Verified non-linear decision boundary modeling by solving the boolean **AND gate** ($w = [3.0, 3.0], b = -4.5$), demonstrating how weights encode feature importance and bias shifts the decision threshold.
 
 ---
 
@@ -36,6 +41,7 @@ Machine-Learning/
 │   │   ├── preprocessor.py       # Recursive text extraction & cleaning
 │   │   ├── vectorizer.py         # Modular TF-IDF vectorizer class
 │   │   ├── clusterer.py          # K-Means model & centroid keyword extractor
+│   │   ├── neuron.py             # Single artificial neuron from scratch (Pure Python)
 │   │   └── pipeline.py           # End-to-end training and inference pipeline
 │   ├── main.py                   # FastAPI backend setup
 │   └── requirements.txt          # Project dependencies
@@ -48,7 +54,7 @@ Machine-Learning/
 ## 🛠️ Tech Stack
 
 - **Language:** Python 3.10+
-- **Numerical Computing:** NumPy
+- **Numerical Computing:** NumPy, Math (Native)
 - **Machine Learning:** Scikit-Learn (`TfidfVectorizer`, `KMeans`)
 - **Serialization:** Joblib
 - **Backend API:** FastAPI, Uvicorn
@@ -57,58 +63,21 @@ Machine-Learning/
 
 ## ⚡ How to Run
 
-### 1. Setup Virtual Environment
-```bash
-# Navigate to backend
-cd backend
-
-# Create and activate virtual environment
-python -m venv venv
-
-# Windows (PowerShell/CMD):
-venv\Scripts\activate
-# Linux/macOS:
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-### 2. Run the Clustering & Inference Pipeline
+### 1. Run the Clustering & Inference Pipeline (Phase 1)
 ```bash
 python -m src.pipeline
 ```
 
-### 3. Pipeline Output
+### 2. Run the Manual Neuron (Phase 2)
+```bash
+python src/neuron.py
+```
+**Neuron Output (AND Gate Truth Table):**
 ```text
---- 1. Extracting & Preprocessing Documents ---
-Total processed documents: 6
-
---- 2. Vectorizing (TF-IDF) ---
-Matrix shape: (6, 72) (Documents x Features)
-
---- 3. Training K-Means Clustering ---
-
---- 4. Inspecting Cluster keywords ---
-Cluster 0 represents: web, containers, framework, apis
-Cluster 1 represents: learning, machine, networks, neural
-Cluster 2 represents: developer, aravind, vaishnavi, true
-
---- 5. Document Assignments ---
-Doc 0 [Cluster 2]: aravind 20 developer true python fastapi restful api aravind...
-Doc 1 [Cluster 1]: machine learning foundations supervised unsupervised learnin...
-Doc 2 [Cluster 0]: fastapi web framework fastapi modern high performance web fr...
-Doc 3 [Cluster 1]: neural networks deep learning deep learning models use layer...
-Doc 4 [Cluster 0]: building rest apis restful web services use http methods lik...
-Doc 5 [Cluster 0]: docker containers containers package software dependencies t...
-
---- 5. Saving Models ---
-Successfully saved models to: backend/models/
-
-================ TESTING INFERENCE ================
-New Text: 'I want to train a convolutional neural network with gradient descent.'
-Assigned Cluster: 1
-Cluster Theme: ['learning', 'machine', 'networks']
+Inputs [0, 0] -> 0.0109  (~0, False)
+Inputs [0, 1] -> 0.1824  (~0, False)
+Inputs [1, 0] -> 0.1824  (~0, False)
+Inputs [1, 1] -> 0.8175  (~1, True)
 ```
 
 ---
@@ -116,7 +85,7 @@ Cluster Theme: ['learning', 'machine', 'networks']
 ## 🛣️ Experimental Roadmap
 
 - [x] **Phase 1: Unsupervised Document Clustering** (TF-IDF, K-Means, Persistence, Inference)
-- [ ] **Phase 2: Implement a single neuron manually using Python**
+- [x] **Phase 2: Implement a single neuron manually using Python**
 - [ ] **Phase 3: NumPy-based neural network (Vectorized forward propagation)**
 - [ ] **Phase 4: Small feed-forward neural network with dataset training**
 - [ ] **Phase 5: Basic backpropagation from scratch (Gradient descent & chain rule)**
