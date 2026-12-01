@@ -23,6 +23,13 @@ A pure Python implementation of an artificial neuron (Perceptron) built without 
 - **Activation Function (Sigmoid)**: Implements $\sigma(z) = \frac{1}{1 + e^{-z}}$ from mathematical first principles using Python's `math` module, mapping linear outputs into smooth probabilities $[0, 1]$.
 - **Logic Gate Modeling**: Verified non-linear decision boundary modeling by solving the boolean **AND gate** ($w = [3.0, 3.0], b = -4.5$), demonstrating how weights encode feature importance and bias shifts the decision threshold.
 
+### Phase 3: NumPy-Based Neural Network (Vectorized Forward Propagation)
+Scaled from a single scalar neuron to a vectorized multi-layer neural network using NumPy linear algebra.
+- **Modular `DenseLayer` Architecture**: Implements fully connected layers in `dense_layer.py` using matrix multiplication ($\mathbf{Z} = \mathbf{X} \cdot \mathbf{W} + \mathbf{b}$) to process entire sample batches simultaneously without Python loops.
+- **Symmetry Breaking Initialization**: Initializes weight matrices with small scaled random values (`np.random.randn * 0.1`) and zero-initialized biases to prevent identical neuron updates.
+- **Vectorized Activations**: Supports element-wise **ReLU** ($\max(0, z)$) and **Sigmoid** activations across matrix outputs.
+- **Multi-Layer Forward Pass**: Stacks a hidden layer (`2 → 3`, ReLU) and output layer (`3 → 1`, Sigmoid), validating tensor shape transformations `(4, 2) → (4, 3) → (4, 1)` and inspecting pre-/post-ReLU activations.
+
 ---
 
 ## 📁 Project Structure
@@ -42,6 +49,7 @@ Machine-Learning/
 │   │   ├── vectorizer.py         # Modular TF-IDF vectorizer class
 │   │   ├── clusterer.py          # K-Means model & centroid keyword extractor
 │   │   ├── neuron.py             # Single artificial neuron from scratch (Pure Python)
+│   │   ├── dense_layer.py        # Vectorized NumPy DenseLayer & multi-layer forward pass
 │   │   └── pipeline.py           # End-to-end training and inference pipeline
 │   ├── main.py                   # FastAPI backend setup
 │   └── requirements.txt          # Project dependencies
@@ -80,13 +88,42 @@ Inputs [1, 0] -> 0.1824  (~0, False)
 Inputs [1, 1] -> 0.8175  (~1, True)
 ```
 
+### 3. Run the Vectorized Neural Network (Phase 3)
+```bash
+python src/dense_layer.py
+```
+**Multi-Layer Forward Pass Output:**
+```text
+Raw Hidden Z (before ReLU):
+ [[ 0.          0.          0.        ]
+ [ 0.15230299 -0.02341534 -0.0234137 ]
+ [ 0.04967142 -0.01382643  0.06476885]
+ [ 0.2019744  -0.03724177  0.04135516]]
+
+After ReLU:
+ [[0.         0.         0.        ]
+ [0.15230299 0.         0.        ]
+ [0.04967142 0.         0.06476885]
+ [0.2019744  0.         0.04135516]]
+
+Input Batch Shape:         (4, 2)
+Hidden Layer Output Shape: (4, 3)
+Final Output Shape:        (4, 1)
+
+Predictions:
+ [[0.5       ]
+ [0.50601268]
+ [0.50120086]
+ [0.50748807]]
+```
+
 ---
 
 ## 🛣️ Experimental Roadmap
 
 - [x] **Phase 1: Unsupervised Document Clustering** (TF-IDF, K-Means, Persistence, Inference)
 - [x] **Phase 2: Implement a single neuron manually using Python**
-- [ ] **Phase 3: NumPy-based neural network (Vectorized forward propagation)**
+- [x] **Phase 3: NumPy-based neural network (Vectorized forward propagation)**
 - [ ] **Phase 4: Small feed-forward neural network with dataset training**
 - [ ] **Phase 5: Basic backpropagation from scratch (Gradient descent & chain rule)**
 - [ ] **Phase 6: Small PyTorch models**
